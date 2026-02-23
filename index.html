@@ -1209,5 +1209,17 @@
     });
   </script>
 
+  <script>
+    // Send page height to parent (for iframe resize)
+    function sendHeight() {
+      var h = document.body.scrollHeight;
+      window.parent.postMessage({ iframeHeight: h }, '*');
+    }
+    window.addEventListener('load', sendHeight);
+    window.addEventListener('resize', sendHeight);
+    var ro = new ResizeObserver(sendHeight);
+    ro.observe(document.body);
+  </script>
+
 </body>
 </html>
